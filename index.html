@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Information</title>
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --radius: 10px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #eef2ff 60%);
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+      max-width: 720px;
+      width: 100%;
+      padding: 28px;
+      box-sizing: border-box;
+    }
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#60a5fa,#7c3aed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      flex: 0 0 72px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    p.lead { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .field {
+      background: #fbfdff;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #eef2ff;
+    }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display:block; }
+    .value { font-size: 15px; font-weight: 600; color: #0f172a; }
+
+    .full { grid-column: 1 / -1; display:flex; gap:10px; align-items:center; justify-content:space-between; }
+
+    .actions { margin-top: 18px; display:flex; gap:10px; }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid #dbeafe;
+    }
+
+    @media (max-width:600px){
+      .grid { grid-template-columns: 1fr; }
+      header { gap: 12px; }
+      .avatar { width:56px; height:56px; font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="page-title">
+    <header>
+      <div class="avatar" aria-hidden="true">SJ</div>
+      <div>
+        <h1 id="page-title">Student Information</h1>
+        <p class="lead">Simple profile card for a student — CVR College</p>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Student details">
+      <div class="field">
+        <span class="label">Name</span>
+        <span class="value">S. Jithendar</span>
+      </div>
+
+      <div class="field">
+        <span class="label">Course</span>
+        <span class="value">CSM</span>
+      </div>
+
+      <div class="field">
+        <span class="label">College</span>
+        <span class="value">CVR College</span>
+      </div>
+
+      <div class="field">
+        <span class="label">Year</span>
+        <span class="value">2nd Year</span>
+      </div>
+
+      <div class="field full">
+        <div>
+          <span class="label">Notes</span>
+          <div class="value" style="font-weight:500; color:var(--muted)">Created for demonstration purposes (Software Configuration Management using GitHub)</div>
+        </div>
+        <div style="text-align:right">
+          <small class="label">Roll No.</small>
+          <div class="value">25B81A6680</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions" role="group" aria-label="actions">
+      <button class="btn" onclick="window.print()">Print</button>
+      <button class="btn secondary" onclick="alert('Edit action not implemented')">Edit</button>
+    </div>
+  </main>
+</body>
+</html>
